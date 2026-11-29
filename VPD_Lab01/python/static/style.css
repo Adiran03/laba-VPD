@@ -1,0 +1,209 @@
+:root {
+    --bg-black: #07070a;
+    --bg-panel: #0d0e13;
+    --bg-card: #13151d;
+    --icy: #7ee8fa;
+    --icy-bright: #a5f3fc;
+    --icy-dim: rgba(126, 232, 250, 0.14);
+    --icy-border: rgba(126, 232, 250, 0.28);
+    --berry: #e11d48;
+    --berry-bright: #fb7185;
+    --berry-dim: rgba(225, 29, 72, 0.18);
+    --berry-border: rgba(225, 29, 72, 0.45);
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --border-line: rgba(126, 232, 250, 0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+html, body { background: var(--bg-black); color: var(--text-main); height: 100vh; width: 100vw; overflow: hidden; display: flex; flex-direction: column; position: relative; user-select: none; }
+
+/* Мягкие фоновые пятна Icy Blue и Berry Red */
+.ambient-glow { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; opacity: 0.22; }
+.glow-icy { width: 420px; height: 420px; background: var(--icy); top: 12%; left: 18%; }
+.glow-berry { width: 440px; height: 440px; background: var(--berry); bottom: 14%; right: 16%; }
+
+.ico { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.ico-fill { fill: currentColor; stroke: none; }
+
+/* Верхняя панель */
+.top-nav { height: 56px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-line); background: rgba(7, 7, 10, 0.85); backdrop-filter: blur(12px); z-index: 10; flex-shrink: 0; }
+.brand { font-size: 19px; font-weight: 900; letter-spacing: 0.1em; cursor: pointer; }
+.brand-icy { color: var(--icy); }
+.brand-berry { color: var(--berry-bright); }
+
+.top-pills { display: flex; align-items: center; gap: 8px; }
+.pill-btn { background: transparent; border: 1px solid transparent; color: var(--text-sub); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+.pill-btn:hover { color: var(--icy); background: var(--icy-dim); }
+.pill-btn.active { color: var(--icy-bright); border-color: var(--icy-border); background: var(--icy-dim); }
+
+.kbd-hint { display: flex; gap: 6px; }
+.kbd-hint span { font-size: 11px; color: var(--text-sub); background: var(--bg-panel); border: 1px solid var(--border-line); padding: 3px 8px; border-radius: 6px; }
+
+/* --- ЦЕНТРАЛЬНАЯ СЦЕНА (3 КРУГЛЫЕ КНОПКИ ПО ЦЕНТРУ КАК НА ЭСКИЗЕ) --- */
+.center-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 5; text-align: center; gap: 28px; }
+
+.track-header { max-width: 680px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mode-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--icy); text-transform: uppercase; }
+.center-title { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.center-artist { font-size: 16px; font-weight: 600; color: var(--berry-bright); cursor: pointer; transition: 0.15s; }
+.center-artist:hover { color: var(--icy); text-decoration: underline; }
+
+/* Три круглые кнопки по центру */
+.hero-circles { display: flex; align-items: center; justify-content: center; gap: 32px; }
+
+.circle-ctrl { border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.circle-ctrl:active { transform: scale(0.94); }
+
+.side-circle {
+    width: 74px;
+    height: 74px;
+    background: rgba(13, 14, 19, 0.9);
+    border: 2px solid var(--icy-border);
+    color: var(--icy);
+    box-shadow: 0 0 24px rgba(126, 232, 250, 0.1);
+}
+.side-circle:hover {
+    border-color: var(--icy);
+    background: var(--icy-dim);
+    transform: scale(1.06);
+    box-shadow: 0 0 32px rgba(126, 232, 250, 0.28);
+}
+.side-circle .ico { width: 30px; height: 30px; stroke-width: 2.3; }
+
+.main-circle {
+    width: 104px;
+    height: 104px;
+    background: linear-gradient(145deg, var(--berry), #9f1239);
+    border: 2.5px solid var(--icy);
+    color: #ffffff;
+    box-shadow: 0 0 40px rgba(225, 29, 72, 0.45), 0 0 20px rgba(126, 232, 250, 0.25);
+}
+.main-circle:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 52px rgba(225, 29, 72, 0.65), 0 0 28px rgba(126, 232, 250, 0.4);
+}
+.main-circle .ico { width: 38px; height: 38px; }
+
+/* Кнопки лайка, плейлиста и обновления */
+.quick-actions { display: flex; align-items: center; gap: 12px; }
+.action-chip { display: inline-flex; align-items: center; gap: 7px; background: rgba(13, 14, 19, 0.85); border: 1px solid var(--border-line); color: var(--text-sub); padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+.action-chip:hover { border-color: var(--icy-border); color: var(--icy); }
+.action-chip .ico { width: 15px; height: 15px; }
+.action-chip.liked { border-color: var(--berry-border); background: var(--berry-dim); color: var(--berry-bright); }
+.action-chip.liked .ico { fill: var(--berry); stroke: var(--berry); }
+
+/* --- ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ ПОИСКА И СПИСКОВ --- */
+.drawer-panel {
+    position: fixed;
+    top: 56px;
+    bottom: 76px;
+    left: 0;
+    right: 0;
+    background: rgba(9, 10, 14, 0.96);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--icy-border);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 32px;
+    overflow-y: auto;
+}
+
+.drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-shrink: 0; }
+.drawer-title-wrap { display: flex; align-items: center; gap: 14px; }
+.drawer-title-wrap h2 { font-size: 20px; font-weight: 800; color: var(--icy-bright); }
+.close-drawer-btn { background: var(--bg-card); border: 1px solid var(--border-line); color: var(--text-sub); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 15px; transition: 0.15s; }
+.close-drawer-btn:hover { border-color: var(--berry); color: var(--berry-bright); }
+
+.mini-icy-btn { background: var(--icy-dim); border: 1px solid var(--icy-border); color: var(--icy-bright); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.mini-icy-btn:hover { background: var(--icy); color: #07070a; }
+.mini-berry-btn { background: var(--berry-dim); border: 1px solid var(--berry-border); color: var(--berry-bright); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.mini-berry-btn:hover { background: var(--berry); color: #fff; }
+
+.playlists-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; flex-shrink: 0; }
+.pl-chip { background: var(--bg-card); border: 1px solid var(--border-line); color: var(--text-main); padding: 7px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; transition: 0.15s; }
+.pl-chip:hover, .pl-chip.active { border-color: var(--icy); color: var(--icy); background: var(--icy-dim); }
+
+.artists-block { margin-bottom: 20px; flex-shrink: 0; }
+.block-label { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--icy); margin-bottom: 10px; }
+.artists-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+.artist-pill-card { display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--border-line); padding: 8px 14px 8px 8px; border-radius: 999px; cursor: pointer; flex-shrink: 0; transition: 0.15s; }
+.artist-pill-card:hover { border-color: var(--icy); background: var(--icy-dim); }
+.artist-pill-card img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.artist-pill-card span { font-size: 13px; font-weight: 700; }
+
+.tracks-container { display: flex; flex-direction: column; gap: 4px; }
+.track-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-radius: 12px; background: rgba(19, 21, 29, 0.75); border: 1px solid transparent; cursor: pointer; transition: 0.12s; }
+.track-item:hover { background: var(--bg-card); border-color: var(--icy-border); }
+.track-item.playing { border-color: var(--berry); background: linear-gradient(90deg, rgba(225, 29, 72, 0.16), rgba(126, 232, 250, 0.08)); }
+
+.track-item-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.track-item-left img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--bg-panel); }
+.track-item-meta { min-width: 0; }
+.track-item-title { font-size: 14px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-item.playing .track-item-title { color: var(--icy-bright); }
+.track-item-artist { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.track-item-right { display: flex; align-items: center; gap: 10px; }
+.track-dur { font-size: 12px; color: var(--text-sub); margin-right: 4px; }
+.row-btn { background: transparent; border: none; color: var(--text-sub); cursor: pointer; padding: 5px; border-radius: 6px; display: inline-flex; align-items: center; transition: 0.15s; }
+.row-btn:hover { color: var(--icy); background: rgba(255, 255, 255, 0.06); }
+.row-btn.liked { color: var(--berry-bright); }
+.row-btn .ico { width: 16px; height: 16px; }
+
+/* --- НИЖНЯЯ ПАНЕЛЬ ПО ЭСКИЗУ: [ ОБЛОЖКА | ——●—— ПРОГРЕСС | 🔍 ПОИСК ] --- */
+.bottom-dock {
+    height: 76px;
+    background: var(--bg-panel);
+    border-top: 1.5px solid var(--icy-border);
+    display: grid;
+    grid-template-columns: 76px 1fr 340px;
+    align-items: stretch;
+    z-index: 30;
+    flex-shrink: 0;
+}
+
+/* 1. Квадрат обложки слева */
+.dock-cover { position: relative; width: 76px; height: 100%; border-right: 1.5px solid var(--icy-border); cursor: pointer; overflow: hidden; background: #000; }
+.dock-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.2s; }
+.cover-overlay-hint { position: absolute; inset: 0; background: rgba(7, 7, 10, 0.72); color: var(--icy); font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.15s; text-transform: uppercase; letter-spacing: 0.05em; }
+.dock-cover:hover .cover-overlay-hint { opacity: 1; }
+
+/* 2. Центральная зона с линией прогресса */
+.dock-progress-zone { display: flex; align-items: center; gap: 20px; padding: 0 24px; border-right: 1.5px solid var(--icy-border); min-width: 0; }
+.seek-row { flex: 1; display: flex; align-items: center; gap: 12px; }
+.time-num { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-sub); min-width: 34px; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; outline: none; cursor: pointer; }
+.icy-slider { flex: 1; background: rgba(126, 232, 250, 0.2); }
+.icy-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--berry); border: 2px solid var(--icy); box-shadow: 0 0 10px var(--berry); cursor: pointer; transition: 0.12s; }
+.icy-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+.vol-row { display: flex; align-items: center; gap: 8px; width: 120px; flex-shrink: 0; }
+.vol-icon-btn { background: transparent; border: none; color: var(--icy); cursor: pointer; display: flex; align-items: center; }
+.vol-icon-btn .ico { width: 17px; height: 17px; }
+.berry-slider { width: 85px; background: rgba(225, 29, 72, 0.25); }
+.berry-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--icy); cursor: pointer; }
+
+/* 3. Правая зона: ПОИСК */
+.dock-search-zone { display: flex; align-items: center; gap: 10px; padding: 0 18px; background: rgba(126, 232, 250, 0.03); transition: 0.15s; }
+.dock-search-zone:focus-within { background: rgba(126, 232, 250, 0.08); }
+.search-ico { width: 19px; height: 19px; stroke: var(--icy); stroke-width: 2.2; fill: none; flex-shrink: 0; }
+.dock-search-zone input { flex: 1; background: transparent; border: none; color: var(--text-main); font-size: 15px; font-weight: 600; outline: none; min-width: 0; }
+.dock-search-zone input::placeholder { color: var(--text-sub); font-weight: 500; }
+.clear-search-btn { background: transparent; border: none; color: var(--text-sub); cursor: pointer; font-size: 14px; padding: 4px; }
+.clear-search-btn:hover { color: var(--berry-bright); }
+
+/* Модалка и HUD */
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal-card { background: var(--bg-panel); border: 1px solid var(--icy-border); padding: 22px; border-radius: 18px; width: 310px; display: flex; flex-direction: column; gap: 12px; }
+.modal-head { font-size: 16px; font-weight: 800; color: var(--icy-bright); }
+.modal-pl-list { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; }
+.modal-pl-item { background: var(--bg-card); border: 1px solid var(--border-line); color: var(--text-main); padding: 9px 12px; border-radius: 10px; text-align: left; cursor: pointer; font-size: 13px; }
+.modal-pl-item:hover { border-color: var(--berry); color: var(--berry-bright); }
+.modal-cancel-btn { background: transparent; border: 1px solid var(--border-line); color: var(--text-sub); padding: 8px; border-radius: 10px; cursor: pointer; }
+
+.hud-toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: rgba(13, 14, 19, 0.92); border: 1px solid var(--icy-border); color: var(--icy-bright); padding: 7px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700; z-index: 90; pointer-events: none; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6); }
+
+.hidden { display: none !important; }

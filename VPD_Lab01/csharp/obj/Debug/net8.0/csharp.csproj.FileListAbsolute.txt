@@ -1,0 +1,14 @@
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\bin\Debug\net8.0\csharp.exe
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\bin\Debug\net8.0\csharp.deps.json
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\bin\Debug\net8.0\csharp.runtimeconfig.json
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\bin\Debug\net8.0\csharp.dll
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\bin\Debug\net8.0\csharp.pdb
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\csharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\csharp.AssemblyInfoInputs.cache
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\csharp.AssemblyInfo.cs
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\csharp.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\csharp.dll
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\refint\csharp.dll
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\csharp.pdb
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\csharp.genruntimeconfig.cache
+C:\Users\user\Desktop\VPD_Lab01_simple\csharp\obj\Debug\net8.0\ref\csharp.dll
