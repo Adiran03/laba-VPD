@@ -1,0 +1,27 @@
+cmd /C "if exist vpd_lab2.exe del /Q vpd_lab2.exe"
+cmd /C "if exist *.o del /Q *.o"
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 -c main.c -o main.o
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 -c device.c -o device.o
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 -c timer.c -o timer.o
+gcc  main.o device.o timer.o  -o vpd_lab2.exe
+mingw32-make: Nothing to be done for 'all'.
+./vpd_lab2.exe 100000
+sizeof(uint64_t)=8; buffer_size=304
+array count=304, first=M, second=0
+set PWR,READY  dec= 3 hex=03 bin=00000011
+clear READY    dec= 1 hex=01 bin=00000001
+toggle TX      dec= 9 hex=09 bin=00001001
+test TX=1 ERROR=0
+values per stage=100000
+
+for      [##############################] 100% (100000/100000)
+
+while    [##############################] 100% (100000/100000)
+
+do-while [##############################] 100% (100000/100000)
+checksum=b0397052f5e629e7
+global_runs=3 internal_calls=3
+completed=0x3F bin=00111111 OK
+time/difftime: 0 s
+clock/CLOCKS_PER_SEC: 0.001000 s
+high-resolution: 0.001866 s

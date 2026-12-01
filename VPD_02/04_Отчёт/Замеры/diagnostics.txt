@@ -1,0 +1,108 @@
+Compiler diagnostics. See invalid_runs.txt for separate observations.
+
+Uninitialized arrays O0
+exit=0
+
+Uninitialized arrays -O0
+arrays_ub.c: In function 'main':
+arrays_ub.c:9:5: warning: 'reals' is used uninitialized [-Wuninitialized]
+    9 |     printf("%d %d %f\n", chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+arrays_ub.c:8:12: note: 'reals' declared here
+    8 |     double reals[25];
+      |            ^~~~~
+arrays_ub.c:9:5: warning: 'integers' is used uninitialized [-Wuninitialized]
+    9 |     printf("%d %d %f\n", chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+arrays_ub.c:7:9: note: 'integers' declared here
+    7 |     int integers[25];
+      |         ^~~~~~~~
+arrays_ub.c:9:31: warning: 'chars' is used uninitialized [-Wuninitialized]
+    9 |     printf("%d %d %f\n", chars[0], integers[0], reals[0]);
+      |                          ~~~~~^~~
+arrays_ub.c:6:10: note: 'chars' declared here
+    6 |     char chars[304];
+      |          ^~~~~
+exit=0
+
+Uninitialized arrays -O2
+arrays_ub.c: In function 'main':
+arrays_ub.c:9:5: warning: 'reals' is used uninitialized [-Wuninitialized]
+    9 |     printf("%d %d %f\n", chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+arrays_ub.c:8:12: note: 'reals' declared here
+    8 |     double reals[25];
+      |            ^~~~~
+arrays_ub.c:9:5: warning: 'integers' is used uninitialized [-Wuninitialized]
+    9 |     printf("%d %d %f\n", chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+arrays_ub.c:7:9: note: 'integers' declared here
+    7 |     int integers[25];
+      |         ^~~~~~~~
+arrays_ub.c:9:31: warning: 'chars' is used uninitialized [-Wuninitialized]
+    9 |     printf("%d %d %f\n", chars[0], integers[0], reals[0]);
+      |                          ~~~~~^~~
+arrays_ub.c:6:10: note: 'chars' declared here
+    6 |     char chars[304];
+      |          ^~~~~
+exit=0
+
+Wrong %s argument types
+ascii.c: In function 'main':
+ascii.c:31:14: warning: format '%s' expects argument of type 'char *', but argument 2 has type 'short int *' [-Wformat=]
+   31 |     printf("%s %s %s\n", bz, cz, dz);
+      |             ~^           ~~
+      |              |           |
+      |              char *      short int *
+      |             %ls
+ascii.c:31:17: warning: format '%s' expects argument of type 'char *', but argument 3 has type 'int *' [-Wformat=]
+   31 |     printf("%s %s %s\n", bz, cz, dz);
+      |                ~^            ~~
+      |                 |            |
+      |                 char *       int *
+      |                %n
+ascii.c:31:20: warning: format '%s' expects argument of type 'char *', but argument 4 has type 'long long unsigned int *' [-Wformat=]
+   31 |     printf("%s %s %s\n", bz, cz, dz);
+      |                   ~^             ~~
+      |                    |             |
+      |                    char *        long long unsigned int *
+      |                   %lln
+exit=0
+
+Unsequenced increments
+operators.c: In function 'main':
+operators.c:23:10: warning: operation on 'b' may be undefined [-Wsequence-point]
+   23 |     a = b++ + ++b; /* Diagnostics only. No defined result. */
+      |         ~^~
+exit=0
+
+Unsequenced macro side effects
+macros.c: In function 'main':
+macros.c:33:25: warning: operation on 'i' may be undefined [-Wsequence-point]
+   33 |     return GOOD_SQUARE(i++); /* Expands to two unsequenced updates. */
+      |                         ^
+macros.c:6:26: note: in definition of macro 'GOOD_SQUARE'
+    6 | #define GOOD_SQUARE(x) ((x) * (x))
+      |                          ^
+exit=0
+
+Reserved identifier
+diagnostics.c: In function 'main':
+diagnostics.c:4:9: error: expected identifier or '(' before 'switch'
+    4 |     int switch = 1;
+      |         ^~~~~~
+diagnostics.c:5:12: error: expected expression before 'switch'
+    5 |     return switch;
+      |            ^~~~~~
+exit=1
+
+Hosted main return type
+void_main.c:1:6: warning: return type of 'main' is not 'int' [-Wmain]
+    1 | void main(void)
+      |      ^~~~
+exit=0
+
+Internal linkage
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\user\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{60effec3-1ff5-45f7-8fc3-5520fad84538}\Temp\ccM7SrBw.o:diagnostics.c:(.rdata$.refptr.internal[.refptr.internal]+0x0): undefined reference to `internal'
+collect2.exe: error: ld returned 1 exit status
+exit=1

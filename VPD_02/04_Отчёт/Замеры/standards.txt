@@ -1,0 +1,49 @@
+Mode | feature | exit code and compiler output
+default | base | exit=0
+__STDC_VERSION__=202311 value=304
+c90 | base | exit=0
+__STDC_VERSION__ undefined value=304
+c99 | base | exit=0
+__STDC_VERSION__=199901 value=304
+c11 | base | exit=0
+__STDC_VERSION__=201112 value=304
+c17 | base | exit=0
+__STDC_VERSION__=201710 value=304
+c23 | base | exit=0
+__STDC_VERSION__=202311 value=304
+c90 | COMMENT | exit=1
+standard_probe.c: In function 'main':
+standard_probe.c:23:5: error: C++ style comments are not allowed in ISO C90
+   23 |     // This comment requires C99 or a compiler extension.
+      |     ^
+standard_probe.c:23:5: note: (this will be reported only once per input file)
+c99 | COMMENT | exit=0
+__STDC_VERSION__=199901 value=304
+c90 | FOR | exit=1
+standard_probe.c: In function 'main':
+standard_probe.c:18:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   18 |     for (int i = 0; i < 1; ++i) {
+      |     ^~~
+standard_probe.c:18:5: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+c99 | FOR | exit=0
+__STDC_VERSION__=199901 value=304
+c99 | STATIC | exit=1
+standard_probe.c:4:1: error: ISO C99 does not support '_Static_assert' [-Wpedantic]
+    4 | _Static_assert(sizeof(char) == 1, "sizeof(char) must be 1");
+      | ^~~~~~~~~~~~~~
+c11 | STATIC | exit=0
+__STDC_VERSION__=201112 value=304
+c17 | BINARY | exit=1
+standard_probe.c: In function 'main':
+standard_probe.c:10:17: error: binary constants are a C23 feature or GCC extension [-Wpedantic]
+   10 |     int value = 0b100110000;
+      |                 ^~~~~~~~~~~
+c23 | BINARY | exit=0
+__STDC_VERSION__=202311 value=304
+c17 | AUTO | exit=1
+standard_probe.c: In function 'main':
+standard_probe.c:12:10: error: type defaults to 'int' in declaration of 'value' [-Wimplicit-int]
+   12 |     auto value = 304;
+      |          ^~~~~
+c23 | AUTO | exit=0
+__STDC_VERSION__=202311 value=304

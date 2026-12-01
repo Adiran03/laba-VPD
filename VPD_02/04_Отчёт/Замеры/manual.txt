@@ -1,0 +1,2 @@
+checksum=b0397052f5e629e7
+completed=0x3F bin=00111111 OK

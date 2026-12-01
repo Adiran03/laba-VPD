@@ -1,0 +1,47 @@
+sizeof(char) = 1
+sizeof(signed char) = 1
+sizeof(unsigned char) = 1
+sizeof(short) = 2
+sizeof(unsigned short) = 2
+sizeof(int) = 4
+sizeof(unsigned int) = 4
+sizeof(long) = 4
+sizeof(unsigned long) = 4
+sizeof(long long) = 8
+sizeof(unsigned long long) = 8
+sizeof(float) = 4
+sizeof(double) = 8
+sizeof(long double) = 16
+sizeof(void *) = 8
+sizeof(uint8_t) = 1
+sizeof(uint16_t) = 2
+sizeof(uint32_t) = 4
+sizeof(uint64_t) = 8
+CHAR_BIT=8 INT_MIN=-2147483648 INT_MAX=2147483647 UINT_MAX=4294967295
+UINT8_MAX=255 UINT32_MAX=4294967295 UINT64_MAX=18446744073709551615
+304 == 0460 == 0x130: yes
+dec=304 oct=460 hex=130
+2^0 = 1
+2^1 = 2
+2^2 = 4
+2^3 = 8
+2^4 = 16
+2^5 = 32
+2^6 = 64
+2^7 = 128
+2^8 = 256
+2^9 = 512
+2^10 = 1024
+2^11 = 2048
+2^12 = 4096
+2^13 = 8192
+2^14 = 16384
+2^15 = 32768
+2^16 = 65536
+2^17 = 131072
+2^18 = 262144
+2^19 = 524288
+2^20 = 1048576
+2^32 = 4294967296
+2^48 = 281474976710656
+2^64 = 18446744073709551616 (exact decimal text; exceeds uint64_t)

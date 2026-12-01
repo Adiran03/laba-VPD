@@ -1,0 +1,10 @@
+dec=304 oct=460 hex=130 address=000000DFE59FFC3C
+AAA	BBB
+first
+SECOND
+%s: one
+byte count including final terminator=9, embedded[4]=t
+quote: "C", slash: \, apostrophe: '
+verticaltab; bell
+Invalid integer input
+Enter int, unsigned int, double (space-separated): 

@@ -1,0 +1,6 @@
+MAI304 sizeof=6
+MAI304 sizeof=12
+MAI304 sizeof=24
+MAI304 sizeof=48
+valid %s: MAI304
+with terminators: 7 14 28 56 bytes

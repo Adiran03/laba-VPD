@@ -1,0 +1,3 @@
+buffer=304 BAD=11 GOOD=25
+# argument=BUFFER_SIZE, expanded=304, pasted=304, function=25 i=6
+DEBUG: compiled with -DDEBUG
