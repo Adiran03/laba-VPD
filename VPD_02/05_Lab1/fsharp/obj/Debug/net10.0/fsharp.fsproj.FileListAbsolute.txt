@@ -1,0 +1,15 @@
+C:\Users\user\Desktop\VPD_02\05_Lab1\build\fsharp\fsharp.exe
+C:\Users\user\Desktop\VPD_02\05_Lab1\build\fsharp\fsharp.deps.json
+C:\Users\user\Desktop\VPD_02\05_Lab1\build\fsharp\fsharp.runtimeconfig.json
+C:\Users\user\Desktop\VPD_02\05_Lab1\build\fsharp\fsharp.dll
+C:\Users\user\Desktop\VPD_02\05_Lab1\build\fsharp\fsharp.pdb
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\fsharp.fsproj.AssemblyReference.cache
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\fsharp.AssemblyInfoInputs.cache
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\fsharp.AssemblyInfo.fs
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\fsharp.fsproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\fsharp.fsproj.Up2Date
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\fsharp.dll
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\refint\fsharp.dll
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\fsharp.pdb
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\fsharp.genruntimeconfig.cache
+C:\Users\user\Desktop\VPD_02\05_Lab1\fsharp\obj\Debug\net10.0\ref\fsharp.dll

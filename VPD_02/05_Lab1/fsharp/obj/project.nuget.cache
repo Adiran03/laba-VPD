@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "JMWNpQIMi8U=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\user\\Desktop\\VPD_02\\05_Lab1\\fsharp\\fsharp.fsproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\user\\.nuget\\packages\\fsharp.core\\10.1.403\\fsharp.core.10.1.403.nupkg.sha512"
+  ],
+  "logs": []
+}

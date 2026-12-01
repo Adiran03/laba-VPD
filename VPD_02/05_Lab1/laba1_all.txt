@@ -1,0 +1,66 @@
+===== C =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: C | Control: 8816
+===== C++ =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: C++ | Control: 8816
+===== Python =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: Python | Control: 8816
+===== JavaScript =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: JavaScript | Control: 8816
+Length: 15
+===== TypeScript =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: TypeScript | Control: 8816
+===== Java =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: Java | Control: 8816
+===== C# =====
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:00.77
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: C# | Control: 8816
+===== F# =====
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:00.78
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: F# | Control: 8816
+Words count via pipeline: 2
+===== Go =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: Go | Control: 8816
+===== Rust =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: Rust | Control: 8816
+Student ID check: М03-104БВ-26/29
+===== Bash =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: Bash | Control: 8816
+Words: 2
+===== Prolog =====
+Hello to 304 from Adrian Chnvanya, number 29, group М03-104БВ-26!
+Привет, 304! Это Чнваня Адриан, номер 29, группа М03-104БВ-26!
+Student ID: М03-104БВ-26/29 | Language: Prolog | Control: 8816
+===== Assembly =====
+Hello to 304 from Adrian Chnvanya, number 29, group M03-104BV-26!
