@@ -1,0 +1,3 @@
+C:\Users\user\Documents\Codex\2026-11-29\html-x20\work\cmake-runtime\cmake\data\bin\cmake.exe -E rm -f CMakeFiles\vpd_lab2.dir/objects.a
+C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\vpd_lab2.dir/objects.a @CMakeFiles\vpd_lab2.dir\objects1.rsp
+C:\msys64\ucrt64\bin\cc.exe -O3 -DNDEBUG -Wl,--whole-archive CMakeFiles\vpd_lab2.dir/objects.a -Wl,--no-whole-archive -o vpd_lab2.exe -Wl,--out-implib,libvpd_lab2.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\vpd_lab2.dir\linkLibs.rsp
