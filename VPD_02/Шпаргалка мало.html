@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простая шпаргалка к защите ЛР №2 (ВПД) — Чнаваян Адриан</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #090d16;
+            color: #e2e8f0;
+            line-height: 1.65;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        h1 {
+            margin: 0 0 8px 0;
+            color: #38bdf8;
+            font-size: 1.7em;
+        }
+        .subtitle {
+            margin: 0 0 12px 0;
+            color: #94a3b8;
+        }
+        .badges span {
+            display: inline-block;
+            background: #020617;
+            border: 1px solid #38bdf8;
+            color: #7dd3fc;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.86em;
+            margin: 4px 6px 0 0;
+        }
+        h2 {
+            color: #34d399;
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 6px;
+            margin-top: 32px;
+        }
+        .card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-left: 5px solid #38bdf8;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+        }
+        .card-green { border-left-color: #34d399; }
+        .card-yellow { border-left-color: #fbbf24; }
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: #020617;
+            color: #fbbf24;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.94em;
+        }
+        pre {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: #e2e8f0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+        ul, ol {
+            margin: 8px 0 6px 20px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            background: #111827;
+            font-size: 0.95em;
+        }
+        th, td {
+            border: 1px solid #1f2937;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #1e3a8a;
+            color: #ffffff;
+        }
+        tr:nth-child(even) {
+            background: #0f172a;
+        }
+        .qa-q {
+            color: #fbbf24;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .qa-a {
+            color: #e2e8f0;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Простая шпаргалка к защите: ЛР №2 (ВПД)</h1>
+        <p class="subtitle">Без воды и заумных слов: что делает программа, зачем каждый файл и что отвечать преподавателю</p>
+        <div class="badges">
+            <span>Студент: Чнаваян Адриан</span>
+            <span>Группа: М03-104БВ-26</span>
+            <span>Номер в списке: 29</span>
+        </div>
+    </div>
+
+    <h2>1. Вся суть программы за 30 секунд</h2>
+    <div class="card card-green">
+        <p style="margin-top: 0;"><b>Главная идея:</b> программа показывает работу с памятью и битами, затем три раза подряд прогоняет один и тот же расчёт тремя разными циклами (<code>for</code>, <code>while</code>, <code>do...while</code>) и засекает время.</p>
+        <ol style="margin-bottom: 0;">
+            <li><b>Показывает память и массив:</b> выводит, что <code>uint64_t</code> занимает <b>8 байт</b>, и создаёт массив на <code>304</code> ячейки (в нулевую кладёт букву <code>'M'</code>, остальные забивает нулями).</li>
+            <li><b>Щёлкает битами регистра (<code>device.c</code>):</b> берёт 8-битное число <code>00000000</code> и по очереди меняет биты:
+                <ul>
+                    <li>Включает <code>POWER</code> и <code>READY</code> (<code>|=</code>) &rarr; становится <code>00000011</code> (<code>3</code>).</li>
+                    <li>Выключает <code>READY</code> (<code>&amp;= ~</code>) &rarr; остаётся <code>00000001</code> (<code>1</code>).</li>
+                    <li>Переключает <code>TX</code> (<code>^=</code>) &rarr; становится <code>00001001</code> (<code>9</code>).</li>
+                </ul>
+            </li>
+            <li><b>Крутит 3 цикла по очереди:</b> каждый цикл <code>100 000</code> (или <code>1 080 000 000</code>) раз обновляет одно число <code>checksum</code> по формуле <code>process_value(checksum, i)</code> и рисует полоску процентов.</li>
+            <li><b>Проверяет галочки и время:</b> за каждый выполненный этап ставит бит-флаг (всего 6 штук). В конце все 6 флагов дают число <code>0x3F</code> (<code>00111111</code>) и надпись <b><code>OK</code></b>, а снизу печатается время тремя таймерами.</li>
+        </ol>
+    </div>
+
+    <h2>2. За что отвечает каждый файл в проекте</h2>
+    <table>
+        <tr>
+            <th>Файл</th>
+            <th>Что делает простыми словами</th>
+        </tr>
+        <tr>
+            <td><code>main.c</code></td>
+            <td>Главный файл: читает число шагов из команды запуска, создаёт массив, запускает 3 цикла и печатает итог <code>checksum</code> и <code>OK</code>.</td>
+        </tr>
+        <tr>
+            <td><code>device.c</code> и <code>device.h</code></td>
+            <td>Работа с битами (включить/сбросить/переключить бит) + два счётчика стадий: <code>global_runs</code> (виден всем файлам через <code>extern</code>) и <code>internal</code> (спрятан внутри файла через <code>static</code>).</td>
+        </tr>
+        <tr>
+            <td><code>timer.c</code> и <code>timer.h</code></td>
+            <td>Засекает время до начала циклов и после них тремя способами: обычные секунды (<code>time</code>), тики (<code>clock</code>) и точный таймер Windows (<code>QueryPerformanceCounter</code>).</td>
+        </tr>
+        <tr>
+            <td><code>Makefile</code></td>
+            <td>Автоматический сборщик для <code>mingw32-make</code>: сам компилирует <code>.c</code> в <code>.o</code>, склеивает их в <code>vpd_lab2.exe</code>, запускает (<code>run</code>) или чистит (<code>clean</code>).</td>
+        </tr>
+        <tr>
+            <td><code>CMakeLists.txt</code></td>
+            <td>Второй способ автоматической сборки через CMake (генерирует файлы сборки под компилятор).</td>
+        </tr>
+    </table>
+
+    <h2>3. В чём разница трёх циклов (100% спросит препод)</h2>
+    <div class="card card-yellow">
+        <p style="margin-top: 0;">Внутри всех трёх циклов строчка расчёта <b>одинаковая</b>: <code>checksum = process_value(checksum, i);</code>. Разница только в том, где проверяется условие и где прибавляется счётчик <code>++i</code>:</p>
+        <ul style="margin-bottom: 0;">
+            <li><b><code>for (; i &lt; limit; ++i)</code></b> — всё в одной строчке: проверка условия перед шагом и прибавление <code>++i</code> после шага.</li>
+            <li><b><code>while (i &lt; limit) { ... ++i; }</code></b> — сначала проверяет условие, а <code>++i</code> пишется вручную внутри тела цикла.</li>
+            <li><b><code>do { ... ++i; } while (i &lt; limit);</code></b> — <b>сначала делает один шаг</b>, и только в конце проверяет условие (всегда выполнится минимум 1 раз, даже если условие сразу ложное).</li>
+        </ul>
+    </div>
+
+    <h2>4. Папка <code>03_Эксперименты</code> (по 1 предложению на файл)</h2>
+    <div class="card">
+        <ul style="margin-bottom: 0;">
+            <li><b><code>types.c</code></b> — печатает размеры типов через <code>sizeof</code> и показывает, что <code>304</code> (10-я), <code>0460</code> (8-я) и <code>0x130</code> (16-я) — одно и то же число.</li>
+            <li><b><code>arrays.c</code> и <code>arrays_ub.c</code></b> — в первом массив обнулили (<code>= {0}</code>), а во втором забыли — при чтении там лежит случайный мусор (неопределённое поведение, UB).</li>
+            <li><b><code>ascii.c</code></b> — обычная строка в Си обязана заканчиваться нулевым символом <code>'\0'</code>, иначе <code>printf("%s")</code> не знает, где конец текста.</li>
+            <li><b><code>io.c</code></b> — проверка ввода: <code>scanf</code> возвращает <code>1</code>, если число считалось успешно; если ввести буквы — выводит ошибку в поток <code>stderr</code>.</li>
+            <li><b><code>operators.c</code></b> — приоритет операций (скобки важнее умножения) и пример ошибки <code>a++ + ++a</code> (UB, так писать нельзя).</li>
+            <li><b><code>macros.c</code></b> — зачем в <code>#define</code> ставить скобки: без скобок <code>2+3*2+3 = 11</code>, со скобками <code>((2+3)*(2+3)) = 25</code>.</li>
+            <li><b><code>standard_probe.c</code></b> — проверка стандартов Си (<code>c90</code>, <code>c99</code>, <code>c11</code>, <code>c17</code>, <code>c23</code>): например, комментарии <code>//</code> появились в C99, а двоичные числа <code>0b...</code> — в C23.</li>
+            <li><b><code>foreach.c</code> и <code>foreach.cpp</code></b> — в Си массив перебирают по индексу <code>i</code>, а в C++ можно короче через range-for: <code>for (const auto value : values)</code>.</li>
+        </ul>
+    </div>
+
+    <h2>5. Побитовые операции (на случай вопроса «как работают биты»)</h2>
+    <div class="card">
+        <ul style="margin-bottom: 0;">
+            <li><code>1u &lt;&lt; 3</code> — сдвиг единицы на 3 места влево (<code>00000001 &rarr; 00001000</code>, то есть число 8). Так задаются маски битов.</li>
+            <li><code>reg |= MASK</code> (побитовое ИЛИ) — <b>включает</b> нужный бит (ставит <code>1</code>), не трогая остальные.</li>
+            <li><code>reg &amp;= ~MASK</code> (побитовое И с инверсией) — <b>выключает</b> нужный бит (ставит <code>0</code>), не трогая остальные.</li>
+            <li><code>reg ^= MASK</code> (исключающее ИЛИ / XOR) — <b>переключает</b> бит на противоположный (<code>0 &rarr; 1</code>, <code>1 &rarr; 0</code>).</li>
+            <li><code>(reg &amp; MASK) != 0</code> — <b>проверяет</b>, включён ли конкретный бит.</li>
+        </ul>
+    </div>
+
+    <h2>6. Готовые ответы на частые вопросы преподавателя</h2>
+    <div class="card card-green">
+        <div class="qa-q">1. В чём разница между -O0 и -O2 при компиляции?</div>
+        <div class="qa-a"><code>-O0</code> отключает оптимизации (компилятор переводит код «в лоб», удобно для отладки, выполняется ~10 сек). <code>-O2</code> включает оптимизацию (программа работает почти в 2 раза быстрее — ~6 сек), при этом итоговый <code>checksum</code> остаётся точно таким же.</div>
+
+        <div class="qa-q">2. Что означает checksum и completed=0x3F OK?</div>
+        <div class="qa-a"><code>checksum</code> — контрольная сумма всех вычислений; при одинаковом числе шагов она всегда совпадает. <code>0x3F</code> (в двоичном виде <code>00111111</code>) означает, что все 6 битов-флагов выполненных этапов программы выставлены в <code>1</code>.</div>
+
+        <div class="qa-q">3. Чем отличаются static и extern в device.c?</div>
+        <div class="qa-a"><code>extern</code> делает глобальную переменную <code>global_runs</code> видимой для других файлов (например, <code>main.c</code>). <code>static</code> прячет переменную <code>internal</code> внутри файла <code>device.c</code> (или сохраняет значение переменной между вызовами функции).</div>
+
+        <div class="qa-q">4. Какие этапы проходит код при сборке вручную?</div>
+        <div class="qa-a" style="margin-bottom: 0;">Препроцессор (<code>-E</code>, раскрывает <code>#include</code> и <code>#define</code> в <code>.i</code>) &rarr; Компилятор (<code>-S</code>, переводит в ассемблер <code>.s</code>) &rarr; Ассемблер (<code>-c</code>, делает объектный файл <code>.o</code>) &rarr; Линковщик (склеивает все <code>.o</code> в готовый <code>.exe</code>).</div>
+    </div>
+
+    <h2>7. Главные команды для запуска в PowerShell</h2>
+    <pre>$env:Path = "C:\msys64\ucrt64\bin;$env:Path"
+cd "C:\Users\user\Desktop\VPD_02\02_C_Project"
+mingw32-make run N=100000</pre>
+
+</div>
+</body>
+</html>
