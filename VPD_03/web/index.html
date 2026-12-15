@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная № 3 — проверка данных</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 1rem/1.5 system-ui, sans-serif; color: #172433; background: #f1f5f8; margin: 0; }
+    main { max-width: 62rem; margin: 2rem auto; padding: 0 1rem 2rem; }
+    h1 { line-height: 1.15; }
+    form { background: white; border: 1px solid #c9d5e0; border-radius: .75rem; padding: 1.2rem; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem 1rem; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-weight: 650; }
+    input { width: 100%; padding: .6rem .65rem; border: 1px solid #72879a; border-radius: .3rem; font: inherit; }
+    input[aria-invalid="true"] { border-color: #b51e2e; background: #fff5f5; }
+    .error { display: block; min-height: 1.5em; color: #a11728; font-size: .92rem; }
+    button { font: inherit; padding: .55rem .85rem; border: 1px solid #085968; border-radius: .3rem; margin: .2rem .3rem .2rem 0; cursor: pointer; color: #085968; background: white; }
+    button[type="submit"] { background: #085968; color: white; }
+    pre { background: #e8eff5; padding: .85rem; border-radius: .3rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    a { color: #085968; }
+  </style>
+  <script defer src="validation.js"></script>
+</head>
+<body>
+<main>
+  <p><a href="../Шпаргалка.html">Шпаргалка к лабораторной</a></p>
+  <h1>Проверка данных и разбор URI</h1>
+  <form id="student-form" novalidate>
+    <div class="fields">
+      <div><label for="fullName">ФИО</label><input id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error"><span id="fullName-error" class="error"></span></div>
+      <div><label for="group">Номер группы</label><input id="group" name="group" placeholder="М3О-304БВ-26" required aria-describedby="group-error"><span id="group-error" class="error"></span></div>
+      <div><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" required aria-describedby="phone-error"><span id="phone-error" class="error"></span></div>
+      <div><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="student@example.org" required aria-describedby="email-error"><span id="email-error" class="error"></span></div>
+      <div><label for="date">Дата</label><input id="date" name="date" placeholder="2026-03-01" required aria-describedby="date-error"><span id="date-error" class="error"></span></div>
+      <div class="full"><label for="uri">URI (HTTP или HTTPS)</label><input id="uri" name="uri" type="url" required aria-describedby="uri-error"><span id="uri-error" class="error"></span></div>
+    </div>
+    <button type="submit">Проверить</button>
+    <button type="button" id="valid-example">Заполнить корректный пример</button>
+    <button type="button" id="invalid-example">Заполнить пример с ошибками</button>
+    <p id="form-status" role="status"></p>
+  </form>
+  <section id="uri-result" hidden>
+    <h2>Компоненты URI</h2>
+    <pre id="uri-components"></pre>
+  </section>
+  <section>
+    <h2>Percent-encoding группы</h2>
+    <pre id="percent-demo"></pre>
+  </section>
+</main>
+</body>
+</html>

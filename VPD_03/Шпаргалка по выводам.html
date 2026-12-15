@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛР № 3 · Шпаргалка по выводам</title>
+<style>
+:root { color-scheme: light; --paper:#fbfaf4; --ink:#202820; --forest:#18332a; --green:#145637; --line:#cbd6c9; --wash:#eef1e7; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.58 "Segoe UI",system-ui,sans-serif; }
+header { background:var(--forest); color:#fff9e7; border-bottom:.32rem solid #c5cd8b; padding:clamp(2rem,5vw,4rem) max(1.15rem,calc((100vw - 1120px)/2)); }
+header small { color:#dce7b4; font-weight:700; letter-spacing:.12em; }
+header p { color:#e4ece0; margin:.6rem 0 0; }
+h1,h2 { font-family:Georgia,serif; font-weight:600; line-height:1.13; }
+h1 { margin:.2em 0; font-size:clamp(2.4rem,6.6vw,4.9rem); }
+h2 { margin:0 0 .55rem; font-size:clamp(1.65rem,3vw,2.4rem); }
+p,ul,dl { margin:.55rem 0 .9rem; }
+a { color:var(--green); text-underline-offset:.2em; }
+:focus-visible { outline:3px solid #84551d; outline-offset:3px; }
+.layout { display:grid; grid-template-columns:12rem minmax(0,1fr); gap:clamp(1rem,5vw,3.8rem); max-width:1160px; margin:auto; padding:1.9rem 1.15rem 3rem; }
+nav { position:sticky; align-self:start; top:1rem; display:grid; gap:.3rem; }
+nav a { font-weight:650; text-decoration:none; padding:.12rem 0; }
+nav a:hover { text-decoration:underline; }
+main { min-width:0; }
+section { border-bottom:1px solid var(--line); margin-bottom:1.6rem; padding-bottom:1.25rem; scroll-margin-top:1rem; }
+code,pre { font-family:Consolas,"Courier New",monospace; }
+code { background:var(--wash); padding:.08em .23em; border-radius:.18rem; overflow-wrap:anywhere; }
+pre { margin:.65rem 0 .85rem; padding:.7rem .85rem; background:#1c3028; color:#f8f8e9; border-radius:.4rem; overflow:auto; font-size:.88rem; line-height:1.5; }
+pre code { background:none; padding:0; overflow-wrap:normal; }
+details { margin:.7rem 0; }
+summary { color:var(--green); cursor:pointer; font-weight:650; }
+dt { margin-top:.5rem; font-weight:650; }
+dd { margin:.12rem 0 .45rem; }
+.voice { margin:.75rem 0 0; padding:.6rem .8rem; border-left:.22rem solid #758b55; background:var(--wash); }
+@media(max-width:680px) { .layout { grid-template-columns:1fr; gap:1.1rem; padding-top:.9rem; } nav { position:static; display:flex; flex-wrap:wrap; gap:.27rem .8rem; border-bottom:1px solid var(--line); padding-bottom:.6rem; } }
+@media print { header { color:black; background:white; padding:0; } header p,header small { color:#222; } nav { display:none; } .layout { display:block; padding:0; } pre { color:black; background:#eee; white-space:pre-wrap; } h2 { break-after:avoid; } .voice { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <small>ВПД · ЛАБОРАТОРНАЯ № 3</small>
+  <h1>Что выводят программы</h1>
+  <p>Вывод из лабораторной и объяснения, которые можно пересказать на защите.</p>
+</header>
+<div class="layout">
+<nav aria-label="Оглавление">
+  <a href="#ascii">ASCII</a><a href="#utf8">UTF-8</a><a href="#types">Размеры типов</a><a href="#unicode">Имена Unicode</a>
+  <a href="#encoding">Кодировки и BOM</a><a href="#base64">Base64</a><a href="#generator">Генератор цифр</a>
+  <a href="#regex">Регулярки</a><a href="#web">Форма и URI</a><a href="#entities">Буква «ё» в HTML</a>
+</nav>
+<main>
+<section id="ascii">
+<h2>ASCII · ascii.c</h2>
+<pre><code>Text: Hello
+sizeof(text): 6
+strlen(text): 5
+[0] H -&gt; 72 -&gt; 0x48
+[1] e -&gt; 101 -&gt; 0x65
+[2] l -&gt; 108 -&gt; 0x6C
+[3] l -&gt; 108 -&gt; 0x6C
+[4] o -&gt; 111 -&gt; 0x6F
+[5] \0 -&gt; 0 -&gt; 0x00</code></pre>
+<dl><dt><code>sizeof(text): 6</code> и <code>strlen(text): 5</code></dt><dd>В массиве пять букв и завершающий байт <code>00</code>. <code>sizeof</code> учитывает весь массив, а <code>strlen</code> останавливается на нуле.</dd>
+<dt><code>[0] H -&gt; 72 -&gt; 0x48</code></dt><dd>Первая позиция имеет индекс 0. <code>72</code> и <code>48</code> в HEX — одно число в двух системах. У двух <code>l</code> одинаковый код на разных позициях.</dd>
+<dt><code>[5] \0 -&gt; 0 -&gt; 0x00</code></dt><dd>Нуль помечает конец строки. Программа печатает подпись <code>\0</code>, чтобы эту ячейку было видно.</dd></dl>
+</section>
+<section id="utf8">
+<h2>UTF-8 · utf8.c</h2>
+<pre><code>Hello | strlen = 5 | sizeof = 6 | bytes: 48 65 6C 6C 6F | terminator: 00
+Привет | strlen = 12 | sizeof = 13 | bytes: D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82 | terminator: 00
+ёж | strlen = 4 | sizeof = 5 | bytes: D1 91 D0 B6 | terminator: 00
+大学 | strlen = 6 | sizeof = 7 | bytes: E5 A4 A7 E5 AD A6 | terminator: 00
+🙂 | strlen = 4 | sizeof = 5 | bytes: F0 9F 99 82 | terminator: 00</code></pre>
+<dl><dt>Почему у «Привет» 12 и 13</dt><dd>Шесть букв по два байта. Ещё один байт выделен под <code>00</code>. В колонке <code>bytes</code> нуль вынесен отдельно как <code>terminator</code>.</dd>
+<dt>Почему у <code>ёж</code>, <code>大学</code> и <code>🙂</code> разные байты</dt><dd>В <code>ёж</code> два символа по 2 байта, в <code>大学</code> два по 3, а у этого эмодзи одна кодовая точка в 4 байтах. Буква и байт — разные единицы измерения.</dd></dl>
+<p class="voice"><strong>На защите.</strong> «Для UTF-8 функция strlen возвращает число байтов до нуля. Поэтому длина на экране и число видимых символов могут отличаться».</p>
+</section>
+<section id="types">
+<h2>Размеры типов · types.c</h2>
+<pre><code>Hello | char[] = 5 bytes
+Hello | short[] = 10 bytes
+Hello | int[] = 20 bytes
+Hello | unsigned long long[] = 40 bytes
+
+CHAR_BIT = 8
+int = 4, long = 4, long long = 8 bytes
+uint8_t = 1 bytes (8 bits)
+uint16_t = 2 bytes (16 bits)
+uint32_t = 4 bytes (32 bits)
+uint64_t = 8 bytes (64 bits)
+uint_least32_t = 4, uint_fast32_t = 4 bytes
+
+sizeof(wchar_t) = 2
+Hello: sizeof = 12, wcslen = 5
+Russian sample: sizeof = 14, wcslen = 6</code></pre>
+<dl><dt>Четыре строки с <code>Hello</code></dt><dd>Каждый массив хранит пять одинаковых кодов букв, но размер одного элемента равен 1, 2, 4 или 8 байтам. Отсюда 5, 10, 20 и 40 байт. Буквы печатаются по одной, поэтому эти массивы обходятся без нулевого элемента.</dd>
+<dt><code>CHAR_BIT</code>, обычные и точные типы</dt><dd>Здесь байт C содержит 8 бит. Поэтому 4 байта <code>uint32_t</code> дают ровно 32 бита. У <code>uint_least32_t</code> и <code>uint_fast32_t</code> нижняя граница 32 бита. Первый выбирается по минимальному размеру, второй по критерию скорости реализации. В этом запуске оба занимают по 4 байта.</dd>
+<dt><code>wchar_t</code>, <code>wcslen</code> и две последние строки</dt><dd>Здесь широкий элемент занимает 2 байта. <code>Hello</code> занимает <code>(5 + 1) × 2 = 12</code> байт, а <code>Привет</code> — <code>(6 + 1) × 2 = 14</code>. <code>wcslen</code> возвращает 5 и 6, потому что считает широкие элементы до нулевого элемента. Размер <code>wchar_t</code> зависит от сборки.</dd></dl>
+</section>
+<section id="unicode">
+<h2>Имена Unicode · unicode_identifiers.c</h2>
+<pre><code>C: 304 + 7 = 311</code></pre>
+<p>Программа прочитала две переменные с именами <code>студент</code> и <code>学生</code> и сложила их значения. Цель опыта — показать, что GCC принял такие имена. Python подтверждает то же своим выводом <code>Python: 304 + 7 = 311</code>.</p>
+</section>
+<section id="encoding">
+<h2>Кодировки и BOM · encoding.py</h2>
+<pre><code>…
+TEXT: 大学
+utf-8      e5 a4 a7 e5 ad a6 | 6 bytes
+utf-32-le  27 59 00 00 66 5b 00 00 | 8 bytes
+utf-32-be  00 00 59 27 00 00 5b 66 | 8 bytes
+
+TEXT: 🙂
+utf-8      f0 9f 99 82 | 4 bytes
+utf-32-le  42 f6 01 00 | 4 bytes
+utf-32-be  00 01 f6 42 | 4 bytes
+
+utf-32: ff fe 00 00 27 59 00 00 66 5b 00 00
+utf-32-le: 27 59 00 00 66 5b 00 00
+utf-32-be: 00 00 59 27 00 00 5b 66
+B8 as Windows-1251: ё
+UTF-8 error: 'utf-8' codec can't decode byte 0xb8 in position 0: invalid start byte
+ё cp1251: b8
+ё utf-8: d1 91
+ё utf-32-le: 51 04 00 00
+М3О-304БВ-26 М=U+041C 3=U+0033 О=U+041E
+M3O-304БВ-26 M=U+004D 3=U+0033 O=U+004F
+Equal: False
+Python: 304 + 7 = 311</code></pre>
+<dl><dt><code>TEXT</code>, <code>utf-8</code>, <code>utf-32-le</code>, <code>utf-32-be</code></dt><dd>Для каждой строки программа печатает байты трёх представлений и их длины. Например, <code>大学</code> занимает 6 байт в UTF-8 и 8 в UTF-32. В UTF-32 каждая из двух кодовых точек занимает по 4 байта.</dd>
+<dt><code>ff fe 00 00</code> в строке <code>utf-32:</code></dt><dd>Это BOM, отметка порядка байтов. В LE первым в каждой четырёхбайтовой группе идёт младший байт, в BE — старший. Например, символ <code>大</code> имеет кодовую точку <code>U+5927</code>, поэтому у него <code>27 59 00 00</code> в LE и <code>00 00 59 27</code> в BE. Явные варианты LE и BE выводятся без BOM.</dd>
+<dt><code>B8 as Windows-1251: ё</code> и <code>UTF-8 error</code></dt><dd>В Windows-1251 байт <code>B8</code> соответствует «ё». В UTF-8 такой байт может только продолжать последовательность. Сама буква «ё» в UTF-8 записывается двумя байтами <code>D1 91</code>, а в UTF-32 LE — <code>51 04 00 00</code>. Ошибка декодирования в этом опыте ожидаема.</dd>
+<dt><code>Equal: False</code></dt><dd>В первой строке кириллические <code>М</code> и <code>О</code> имеют коды <code>U+041C</code> и <code>U+041E</code>, во второй латинские <code>M</code> и <code>O</code> имеют <code>U+004D</code> и <code>U+004F</code>. Цифра <code>3</code> в обоих случаях <code>U+0033</code>.</dd></dl>
+<details><summary>Весь вывод encoding.py</summary><pre><code>TEXT: Hello
+utf-8      48 65 6c 6c 6f | 5 bytes
+utf-32-le  48 00 00 00 65 00 00 00 6c 00 00 00 6c 00 00 00 6f 00 00 00 | 20 bytes
+utf-32-be  00 00 00 48 00 00 00 65 00 00 00 6c 00 00 00 6c 00 00 00 6f | 20 bytes
+
+TEXT: Привет
+utf-8      d0 9f d1 80 d0 b8 d0 b2 d0 b5 d1 82 | 12 bytes
+utf-32-le  1f 04 00 00 40 04 00 00 38 04 00 00 32 04 00 00 35 04 00 00 42 04 00 00 | 24 bytes
+utf-32-be  00 00 04 1f 00 00 04 40 00 00 04 38 00 00 04 32 00 00 04 35 00 00 04 42 | 24 bytes
+
+TEXT: ёж
+utf-8      d1 91 d0 b6 | 4 bytes
+utf-32-le  51 04 00 00 36 04 00 00 | 8 bytes
+utf-32-be  00 00 04 51 00 00 04 36 | 8 bytes
+
+TEXT: 大学
+utf-8      e5 a4 a7 e5 ad a6 | 6 bytes
+utf-32-le  27 59 00 00 66 5b 00 00 | 8 bytes
+utf-32-be  00 00 59 27 00 00 5b 66 | 8 bytes
+
+TEXT: 🙂
+utf-8      f0 9f 99 82 | 4 bytes
+utf-32-le  42 f6 01 00 | 4 bytes
+utf-32-be  00 01 f6 42 | 4 bytes
+
+utf-32: ff fe 00 00 27 59 00 00 66 5b 00 00
+utf-32-le: 27 59 00 00 66 5b 00 00
+utf-32-be: 00 00 59 27 00 00 5b 66
+B8 as Windows-1251: ё
+UTF-8 error: 'utf-8' codec can't decode byte 0xb8 in position 0: invalid start byte
+ё cp1251: b8
+ё utf-8: d1 91
+ё utf-32-le: 51 04 00 00
+М3О-304БВ-26 М=U+041C 3=U+0033 О=U+041E
+M3O-304БВ-26 M=U+004D 3=U+0033 O=U+004F
+Equal: False
+Python: 304 + 7 = 311</code></pre></details>
+</section>
+<section id="base64">
+<h2>Base64 · base64_demo.py</h2>
+<pre><code>Text: 大学
+UTF-8 bytes: e5 a4 a7 e5 ad a6 (6 bytes)
+Base64: 5aSn5a2m (8 ASCII characters)
+Decoded bytes: e5 a4 a7 e5 ad a6
+Decoded text: 大学
+b'A' -&gt; QQ== (4 characters)
+b'AB' -&gt; QUI= (4 characters)
+b'ABC' -&gt; QUJD (4 characters)
+Standard: +//vAQI=
+URL-safe: -__vAQI=</code></pre>
+<dl><dt><code>UTF-8 bytes</code>, <code>Base64</code>, <code>Decoded bytes</code>, <code>Decoded text</code></dt><dd>Строку <code>大学</code> превратили в 6 байт UTF-8, упаковали их в 8 ASCII-символов и распаковали обратно. Равенство двух последовательностей <code>E5 A4 A7 E5 AD A6</code> показывает, что байты восстановились точно.</dd>
+<dt><code>QQ==</code>, <code>QUI=</code>, <code>QUJD</code></dt><dd>Base64 превращает до трёх байтов в блок из четырёх знаков. Для одного байта нужны два знака заполнения, для двух — один, для трёх — ни одного. Для шести байтов из первого примера получаются два полных блока.</dd>
+<dt><code>Standard</code> и <code>URL-safe</code></dt><dd>Во втором алфавите <code>+</code> заменён на <code>-</code>, а <code>/</code> на <code>_</code>. В этом выводе завершающий <code>=</code> сохраняется.</dd></dl>
+</section>
+<section id="generator">
+<h2>Генератор цифр · generator.c</h2>
+<pre><code>65100114105971103267104110118971219711013805580956310722595 … 88231346930374437358651001141059711032671041101189712197110</code></pre>
+<p>Показаны только края реального вывода. Сам генератор пишет одну длинную строку цифр без пояснений и многоточия. При перенаправлении она попадает в <code>VPD_Lab3.txt</code>. Имя и фамилия превращены в десятичные ASCII-коды подряд. Например, начало маркера <code>65100114</code> складывается из <code>A = 65</code>, <code>d = 100</code> и <code>r = 114</code>.</p>
+<p class="voice"><strong>На защите.</strong> «В файле 100 000 псевдослучайных цифр и три копии маркера по 39 цифр. Значит, размер равен 100 117 байтам».</p>
+</section>
+<section id="regex">
+<h2>Регулярки · regex.py</h2>
+<pre><code>Input bytes: 100117
+Marker: 651001141059711032671041101189712197110 (39 digits)
+Marker offsets: [0, 50039, 100078]
+ n | 2**n                 | Count
+ 0 | 1                    | 10017
+ 1 | 2                    | 9841
+ 2 | 4                    | 10067
+  …
+10 | 1024                 | 6
+  …
+64 | 18446744073709551616 | 0
+Independent count sum: 43237
+Output bytes: 56964
+1024 normal / overlapping: 6 6
+11 in 111 normal / overlapping: 1 2</code></pre>
+<dl><dt><code>Marker offsets: [0, 50039, 100078]</code></dt><dd>Это позиции начала трёх маркеров, считая с нуля. Второй начинается после первых 39 цифр маркера и 50 000 случайных цифр. Последний начинается за 39 байт до конца файла.</dd>
+<dt>Столбцы <code>n | 2**n | Count</code></dt><dd>Номер степени, её десятичная запись и число совпадений в исходном файле. Строка <code>10 | 1024 | 6</code> говорит, что последовательность цифр <code>1024</code> нашлась шесть раз.</dd>
+<dt><code>Independent count sum: 43237</code> и <code>Output bytes: 56964</code></dt><dd>Первое число — сумма независимых поисков по всем 65 шаблонам. Совпадения разных шаблонов могут пересекаться. Второе — размер файла после замен от <code>2^64</code> к <code>2^0</code>. Например, если сначала вычеркнуть <code>1</code> из <code>16</code>, потом запись <code>16</code> уже не найдётся.</dd>
+<dt><code>1024 normal / overlapping: 6 6</code> и <code>11 in 111 normal / overlapping: 1 2</code></dt><dd>Для <code>1024</code> оба режима дали 6. В <code>111</code> обычный поиск занимает первые две позиции одним совпадением. Опережающая проверка может начать совпадение также со второй позиции.</dd></dl>
+<details><summary>Весь вывод с 65 степенями</summary><pre><code>Input bytes: 100117
+Marker: 651001141059711032671041101189712197110 (39 digits)
+Marker offsets: [0, 50039, 100078]
+ n | 2**n                 | Count
+ 0 | 1                    | 10017
+ 1 | 2                    | 9841
+ 2 | 4                    | 10067
+ 3 | 8                    | 9999
+ 4 | 16                   | 1019
+ 5 | 32                   | 974
+ 6 | 64                   | 1000
+ 7 | 128                  | 100
+ 8 | 256                  | 90
+ 9 | 512                  | 90
+10 | 1024                 | 6
+11 | 2048                 | 11
+12 | 4096                 | 9
+13 | 8192                 | 11
+14 | 16384                | 1
+15 | 32768                | 0
+16 | 65536                | 2
+17 | 131072               | 0
+18 | 262144               | 0
+19 | 524288               | 0
+20 | 1048576              | 0
+21 | 2097152              | 0
+22 | 4194304              | 0
+23 | 8388608              | 0
+24 | 16777216             | 0
+25 | 33554432             | 0
+26 | 67108864             | 0
+27 | 134217728            | 0
+28 | 268435456            | 0
+29 | 536870912            | 0
+30 | 1073741824           | 0
+31 | 2147483648           | 0
+32 | 4294967296           | 0
+33 | 8589934592           | 0
+34 | 17179869184          | 0
+35 | 34359738368          | 0
+36 | 68719476736          | 0
+37 | 137438953472         | 0
+38 | 274877906944         | 0
+39 | 549755813888         | 0
+40 | 1099511627776        | 0
+41 | 2199023255552        | 0
+42 | 4398046511104        | 0
+43 | 8796093022208        | 0
+44 | 17592186044416       | 0
+45 | 35184372088832       | 0
+46 | 70368744177664       | 0
+47 | 140737488355328      | 0
+48 | 281474976710656      | 0
+49 | 562949953421312      | 0
+50 | 1125899906842624     | 0
+51 | 2251799813685248     | 0
+52 | 4503599627370496     | 0
+53 | 9007199254740992     | 0
+54 | 18014398509481984    | 0
+55 | 36028797018963968    | 0
+56 | 72057594037927936    | 0
+57 | 144115188075855872   | 0
+58 | 288230376151711744   | 0
+59 | 576460752303423488   | 0
+60 | 1152921504606846976  | 0
+61 | 2305843009213693952  | 0
+62 | 4611686018427387904  | 0
+63 | 9223372036854775808  | 0
+64 | 18446744073709551616 | 0
+Independent count sum: 43237
+Output bytes: 56964
+1024 normal / overlapping: 6 6
+11 in 111 normal / overlapping: 1 2</code></pre></details>
+</section>
+<section id="web">
+<h2>Что показывает форма · web/index.html</h2>
+<dl><dt>Корректный пример → «Проверить»</dt><dd>Появляется «Все поля прошли проверку» и два блока разбора одного URI. Для учебного адреса регулярка и <code>URL</code> дают одинаковые части.</dd>
+<dt>Пример с ошибками → «Проверить»</dt><dd>Появляется «Исправьте выделенные поля». Подсвечиваются группа с латинскими <code>M/O</code>, телефон без нужного оформления, неполный e-mail, невозможный день <code>2026-02-31</code> и порт <code>99999</code>. У даты форма записи проходит regex, а календарная проверка отклоняет её.</dd></dl>
+<pre><code>Регулярное выражение
+Схема: https
+Хост: example.org
+Порт: 8443
+Путь: /api/v1/student-profile
+Запрос: id=304&amp;group=%D0%9C3%D0%9E-304%D0%91%D0%92-26
+Фрагмент: results
+
+Парсер URL
+Схема: https
+Хост: example.org
+Порт: 8443
+Путь: /api/v1/student-profile
+Запрос: id=304&amp;group=%D0%9C3%D0%9E-304%D0%91%D0%92-26
+Фрагмент: results
+id = 304
+group = М3О-304БВ-26</code></pre>
+<p>Запрос виден в закодированном виде. Под ним <code>URLSearchParams</code> показывает значения <code>id</code> и <code>group</code>, причём группа уже декодирована. Учебная регулярка на заданном адресе выделяет части. Штатный парсер ещё проверяет структуру и диапазон порта.</p>
+<pre><code>М3О-304БВ-26
+%D0%9C3%D0%9E-304%D0%91%D0%92-26
+М3О-304БВ-26</code></pre>
+<p>Три строки под заголовком <strong>Percent-encoding группы</strong> — исходное значение, запись для компонента URI и восстановленное значение. В <code>%D0%9C</code> каждая пара после процента представляет один байт UTF-8 буквы «М».</p>
+</section>
+<section id="entities">
+<h2>Буква «ё» · entities.html</h2>
+<p>В браузере возле каждой из трёх подписей видишь <strong>ё</strong>. Первый вариант записан напрямую в UTF-8. Во втором <code>&amp;#1105;</code> указывает кодовую точку десятичным числом, в третьем <code>&amp;#x451;</code> — шестнадцатеричным. Оба числа обозначают <code>U+0451</code>.</p>
+</section>
+</main>
+</div>
+</body>
+</html>
